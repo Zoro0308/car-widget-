@@ -23,11 +23,10 @@ enum class TimePhase(val key: String, val label: String) {
 }
 
 enum class CarColor(val key: String, val label: String, val swatchHex: String) {
-    BLACK("black", "Dom's Black", "#1C2026"),
-    RED("red", "Cherry Red", "#B81D24"),
-    SILVER("silver", "Gunmetal", "#6E7785"),
-    BLUE("blue", "Midnight Blue", "#1D4E89"),
-    ORANGE("orange", "Hemi Orange", "#D95D1E");
+    BLACK("black", "Z Black", "#0E1015"),
+    RED("red", "Dark Maroon", "#4D0B16"),
+    GREEN("green", "Dark Sea Green", "#0C382F"),
+    SILVER("silver", "Dark Grey", "#343B45");
 
     companion object {
         fun fromKey(key: String?): CarColor = entries.firstOrNull { it.key == key } ?: BLACK
