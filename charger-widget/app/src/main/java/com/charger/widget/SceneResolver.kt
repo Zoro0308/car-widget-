@@ -10,14 +10,10 @@ object SceneResolver {
         val color = WidgetPrefs.getCarColor(context)
         val weather = WidgetPrefs.getWeather(context)
 
+        // Single unified AnimatedVectorDrawable layer (sky + clouds + hills + roadside + road + lights + car)
+        // Eliminates 6 redundant full-resolution ProgressBar surfaces & alpha-blend passes per frame on high-DPI tablets.
         val names = mutableListOf(
-            "layer_sky_${phase.key}",
-            "layer_clouds_${phase.key}_${speed.key}",
-            "layer_hills_${phase.key}_${speed.key}",
-            "layer_roadside_${phase.key}_${speed.key}",
-            "layer_road_${phase.key}_${speed.key}",
-            "layer_lights_${phase.key}",
-            "layer_car_${color.key}_${speed.key}"
+            "layer_full_${phase.key}_${color.key}_${speed.key}"
         )
 
         if (weather == WeatherMode.RAIN) {
