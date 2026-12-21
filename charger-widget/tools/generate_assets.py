@@ -769,34 +769,7 @@ def generate_road_layers():
 
     for phase, p in PHASES.items():
         sh = p["shoulder"]
-        sh_z = "#00" + sh[1:]
         bands = p["asphalt_bands"]
-        # 5 smoothly stepped asphalt bands for continuous perspective depth + feathered edges
-        band_specs = [
-            (116.5, 5.2, bands[0]),
-            (121.6, 5.4, bands[1]),
-            (126.9, 5.6, bands[2]),
-            (132.4, 5.8, bands[3]),
-            (138.1, 4.9, bands[4]),
-        ]
-        band_xml = []
-        for by, bh, col in band_specs:
-            cz = "#00" + col[1:]
-            ym = by + bh * 0.5
-            band_xml.append(f"""
-            <path android:pathData="M0,{by:.1f} h320 v{bh:.1f} h-320 z">
-                <aapt:attr name="android:fillColor">
-                    <gradient android:type="linear" android:startX="0" android:startY="{ym:.1f}" android:endX="320" android:endY="{ym:.1f}">
-                        <item android:offset="0.0" android:color="{cz}" />
-                        <item android:offset="0.035" android:color="{col}" />
-                        <item android:offset="0.965" android:color="{col}" />
-                        <item android:offset="1.0" android:color="{cz}" />
-                    </gradient>
-                </aapt:attr>
-            </path>
-            """)
-        asphalt_plane = "".join(band_xml)
-
         stripes = (
             road_stripes(0, p["stripe"], p["fog_line"], p["sheen"])
             + road_stripes(320, p["stripe"], p["fog_line"], p["sheen"])
@@ -814,17 +787,17 @@ def generate_road_layers():
             android:viewportWidth="320"
             android:viewportHeight="150">
 
-            <path android:pathData="M0,114 h320 v2.6 h-320 z">
+            <!-- Crisp edge-to-edge far shoulder + smooth vertical asphalt depth gradient (no side fade) -->
+            <path android:fillColor="{sh}" android:pathData="M0,114 h320 v2.6 h-320 z" />
+            <path android:pathData="M0,116.5 h320 v26.5 h-320 z">
                 <aapt:attr name="android:fillColor">
-                    <gradient android:type="linear" android:startX="0" android:startY="115" android:endX="320" android:endY="115">
-                        <item android:offset="0.0" android:color="{sh_z}" />
-                        <item android:offset="0.035" android:color="{sh}" />
-                        <item android:offset="0.965" android:color="{sh}" />
-                        <item android:offset="1.0" android:color="{sh_z}" />
+                    <gradient android:type="linear" android:startX="160" android:startY="116.5" android:endX="160" android:endY="143.0">
+                        <item android:offset="0.0" android:color="{bands[0]}" />
+                        <item android:offset="0.5" android:color="{bands[2]}" />
+                        <item android:offset="1.0" android:color="{bands[4]}" />
                     </gradient>
                 </aapt:attr>
             </path>
-            {asphalt_plane}
 
             <clip-path android:pathData="M0,113 h320 v29 h-320 z" />
             <group android:name="road_scroll">
