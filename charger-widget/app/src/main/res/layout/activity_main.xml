@@ -14,7 +14,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="1970 Charger R/T — Widget Studio"
+            android:text="1969 Mustang Fastback — Widget Studio"
             android:textColor="#FFFFFF"
             android:textSize="22sp"
             android:textStyle="bold" />
@@ -25,7 +25,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:layout_marginBottom="16dp"
-            android:text="Auto • Dom's Black • Normal • Clear"
+            android:text="Auto • Z Black • Normal • Clear"
             android:textColor="#8B98AB"
             android:textSize="13sp" />
 
